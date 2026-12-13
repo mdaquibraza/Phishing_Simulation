@@ -1,8 +1,11 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Social Login Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Social Connect</title>
 
     <style>
         * {
@@ -12,6 +15,7 @@
         body {
             margin: 0;
             min-height: 100vh;
+            padding: 16px;
             background: #fafafa;
             font-family: Arial, sans-serif;
             display: flex;
@@ -20,48 +24,54 @@
         }
 
         .container {
-            width: 350px;
+            width: 100%;
+            max-width: 400px;
             text-align: center;
         }
 
         .login-box {
             background: white;
             border: 1px solid #dbdbdb;
-            padding: 35px 35px 25px;
+            padding: 38px 24px;
+            border-radius: 8px;
         }
 
         .logo {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: bold;
             letter-spacing: -1px;
-            margin-bottom: 10px;
             color: #262626;
+            margin-bottom: 12px;
         }
 
         .subtitle {
-            font-size: 13px;
+            font-size: 14px;
             color: #737373;
-            margin-bottom: 22px;
+            margin-bottom: 28px;
         }
 
         input {
+            display: block;
             width: 100%;
-            padding: 12px;
-            margin-bottom: 8px;
+            height: 52px;
+            padding: 14px;
+            margin-bottom: 12px;
             background: #fafafa;
             border: 1px solid #dbdbdb;
-            border-radius: 4px;
-            font-size: 12px;
+            border-radius: 6px;
+            font-size: 16px;
         }
 
         button {
             width: 100%;
-            padding: 10px;
+            min-height: 50px;
+            padding: 12px;
             margin-top: 8px;
             background: #3897f0;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 7px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -70,26 +80,75 @@
             background: #1877d2;
         }
 
+        .help {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .help a {
+            color: #1877d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #dbdbdb;
+        }
+
+        .facebook {
+            color: #1877d2;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .signup {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .signup a {
+            color: #1877d2;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
         .result {
             margin-top: 18px;
-            padding: 10px;
+            padding: 12px;
             background: #f2f8ff;
-            border-radius: 5px;
-            font-size: 13px;
+            border-radius: 6px;
+            font-size: 14px;
         }
 
         .notice {
-            margin-top: 18px;
+            margin-top: 20px;
             font-size: 11px;
-            color: #777;
+            color: #888;
         }
 
-        .footer {
-            background: white;
-            border: 1px solid #dbdbdb;
-            padding: 18px;
-            margin-top: 10px;
-            font-size: 13px;
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 35px 20px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
@@ -100,22 +159,27 @@
 
     <div class="login-box">
 
-        <div class="logo">Log into Instagram</div>
+        <div class="logo">Social Connect</div>
 
-        
+        <p class="subtitle">
+            Connect with your community
+        </p>
+
         <form action="/login" method="POST">
 
             <input
                 type="text"
                 name="username"
-                placeholder=" Username"
+                placeholder=""
+                autocomplete="off"
                 required
             >
 
             <input
                 type="password"
                 name="password"
-                placeholder="Password"
+                placeholder=""
+                autocomplete="off"
                 required
             >
 
@@ -131,11 +195,28 @@
         </div>
         {% endif %}
 
-        
+        <div class="help">
+            Forgot your password?
+            <a href="#">Get help logging in.</a>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div class="facebook">
+            Continue with Facebook
+        </div>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#">Sign up</a>
+        </div>
+
+        <div class="notice">
+            Educational Simulation Only
+        </div>
 
     </div>
 
-    
 </div>
 
 </body>
