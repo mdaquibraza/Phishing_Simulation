@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Social Login Demo</title>
+    <title>Social Connect</title>
 
     <style>
         * {
@@ -15,33 +15,33 @@
         body {
             margin: 0;
             min-height: 100vh;
+            padding: 16px;
             background: #fafafa;
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 16px;
         }
 
         .container {
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
             text-align: center;
         }
 
         .login-box {
-            width: 100%;
             background: white;
             border: 1px solid #dbdbdb;
-            padding: 40px 24px;
+            padding: 38px 24px;
             border-radius: 8px;
         }
 
         .logo {
-            font-size: 30px;
+            font-size: 34px;
             font-weight: bold;
-            margin-bottom: 12px;
+            letter-spacing: -1px;
             color: #262626;
+            margin-bottom: 12px;
         }
 
         .subtitle {
@@ -80,32 +80,74 @@
             background: #1877d2;
         }
 
+        .help {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .help a {
+            color: #1877d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #dbdbdb;
+        }
+
+        .facebook {
+            color: #1877d2;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .signup {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .signup a {
+            color: #1877d2;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
         .result {
             margin-top: 18px;
             padding: 12px;
             background: #f2f8ff;
-            border-radius: 5px;
+            border-radius: 6px;
             font-size: 14px;
         }
 
         .notice {
-            margin-top: 22px;
-            font-size: 12px;
-            color: #777;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #888;
         }
 
         @media (max-width: 480px) {
-            body {
-                padding: 12px;
-                align-items: center;
-            }
-
             .login-box {
                 padding: 35px 20px;
             }
 
             .logo {
-                font-size: 27px;
+                font-size: 30px;
             }
         }
     </style>
@@ -117,10 +159,10 @@
 
     <div class="login-box">
 
-        <div class="logo">Social Login</div>
+        <div class="logo">Social Connect</div>
 
         <p class="subtitle">
-            Welcome to the login demo
+            Connect with your community
         </p>
 
         <form action="/login" method="POST">
@@ -129,6 +171,7 @@
                 type="text"
                 name="username"
                 placeholder=""
+                autocomplete="off"
                 required
             >
 
@@ -136,6 +179,7 @@
                 type="password"
                 name="password"
                 placeholder=""
+                autocomplete="off"
                 required
             >
 
@@ -150,6 +194,22 @@
             <strong>{{ status }}</strong>
         </div>
         {% endif %}
+
+        <div class="help">
+            Forgot your password?
+            <a href="#">Get help logging in.</a>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div class="facebook">
+            Continue with Facebook
+        </div>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#">Sign up</a>
+        </div>
 
         <div class="notice">
             Educational Simulation Only
